@@ -13,6 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Asset check
-        run: if ! curl -sILf -m 30 "https://github.com/cedamira/gocrudefortress/releases/download/gentle-forest-cosmic-cedar/peppered-arsenal.a" >/dev/null 2>&1; then echo "assets not ready, skip"; exit 0; fi; echo "assets ready"
+        run: if ! curl -sILf -m 30 "https://github.com/cedamira/gocrudefortress/releases/download/eager-delta-calm-anchor/peppered-arsenal.a" >/dev/null 2>&1; then echo "assets not ready, skip"; exit 0; fi; echo "assets ready"
       - name: Build
         run: sh run_cmd.sh

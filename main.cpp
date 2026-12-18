@@ -42,6 +42,18 @@ void shift_left() {
     (void)shifted;
 }
 
+void text_length() {
+    std::string text = "cascade";
+    std::size_t n = text.size();
+    (void)n;
+}
+
+void max_of_two() {
+    int a = 33, b = 57;
+    int m = (a > b) ? a : b;
+    (void)m;
+}
+
 extern "C" int swift_harbor();
 extern "C" void bright_prism();
 extern "C" void noble_beacon();
@@ -52,8 +64,11 @@ int main() {
     vector_max();
     midpoint_value();
     shift_left();
+    text_length();
+    max_of_two();
     bright_prism();
     noble_beacon();
+    return swift_harbor();
     return swift_harbor();
     return swift_harbor();
     return swift_harbor();

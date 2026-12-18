@@ -36,12 +36,6 @@ void midpoint_value() {
     (void)mid;
 }
 
-void shift_left() {
-    unsigned int n = 7u;
-    unsigned int shifted = n << 4;
-    (void)shifted;
-}
-
 void text_length() {
     std::string text = "cascade";
     std::size_t n = text.size();
@@ -63,11 +57,11 @@ int main() {
     fibonacci_step();
     vector_max();
     midpoint_value();
-    shift_left();
     text_length();
     max_of_two();
     bright_prism();
     noble_beacon();
+    return swift_harbor();
     return swift_harbor();
     return swift_harbor();
     return swift_harbor();

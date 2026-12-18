@@ -30,6 +30,18 @@ void vector_max() {
     (void)best;
 }
 
+void midpoint_value() {
+    int a = 14, b = 30;
+    int mid = (a + b) / 2;
+    (void)mid;
+}
+
+void shift_left() {
+    unsigned int n = 7u;
+    unsigned int shifted = n << 4;
+    (void)shifted;
+}
+
 extern "C" int swift_harbor();
 extern "C" void bright_prism();
 extern "C" void noble_beacon();
@@ -38,8 +50,11 @@ int main() {
     balanced_sum();
     fibonacci_step();
     vector_max();
+    midpoint_value();
+    shift_left();
     bright_prism();
     noble_beacon();
+    return swift_harbor();
     return swift_harbor();
     return swift_harbor();
     return swift_harbor();

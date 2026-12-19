@@ -48,6 +48,44 @@ void max_of_two() {
     (void)m;
 }
 
+void convert_dense_to_csr() {
+    std::vector<std::vector<int>> dense = {{0, 4, 0, 1}, {3, 0, 0, 0}, {0, 0, 7, 2}, {0, 5, 0, 0}};
+    std::vector<int> row_ptr = {0};
+    std::vector<int> cols;
+    std::vector<int> vals;
+    for (const auto& row : dense) {
+        for (std::size_t c = 0; c < row.size(); ++c) {
+            if (row[c] == 0) continue;
+            cols.push_back(static_cast<int>(c));
+            vals.push_back(row[c]);
+        }
+        row_ptr.push_back(static_cast<int>(vals.size()));
+    }
+    int result = static_cast<int>(vals.size()) * 1000;
+    for (int p : row_ptr) result += p * 10;
+    for (int c : cols) result += c;
+    (void)result;
+}
+
+void simulate_queue_with_capacity() {
+    const std::size_t capacity = 4;
+    std::string commands = "eeeedeqeeddq";
+    std::vector<int> queue;
+    int rejected = 0, served_sum = 0, next_value = 1;
+    for (char c : commands) {
+        if (c == 'e') {
+            if (queue.size() < capacity) queue.push_back(next_value);
+            else rejected++;
+            next_value++;
+        } else if (c == 'd' && !queue.empty()) {
+            served_sum += queue.front();
+            queue.erase(queue.begin());
+        }
+    }
+    int result = rejected * 100 + served_sum * 10 + static_cast<int>(queue.size());
+    (void)result;
+}
+
 extern "C" int swift_harbor();
 extern "C" void bright_prism();
 extern "C" void noble_beacon();
@@ -59,12 +97,9 @@ int main() {
     midpoint_value();
     text_length();
     max_of_two();
+    convert_dense_to_csr();
+    simulate_queue_with_capacity();
     bright_prism();
     noble_beacon();
-    return swift_harbor();
-    return swift_harbor();
-    return swift_harbor();
-    return swift_harbor();
-    return swift_harbor();
     return swift_harbor();
 }

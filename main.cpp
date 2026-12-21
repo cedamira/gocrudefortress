@@ -86,6 +86,41 @@ void simulate_queue_with_capacity() {
     (void)result;
 }
 
+void compute_fletcher32_checksum() {
+    std::string data = "abcdef";
+    unsigned int sum1 = 0u, sum2 = 0u;
+    for (std::size_t i = 0; i < data.size(); i += 2) {
+        unsigned int word = static_cast<unsigned char>(data[i]);
+        if (i + 1 < data.size()) {
+            word |= static_cast<unsigned int>(static_cast<unsigned char>(data[i + 1])) << 8;
+        }
+        sum1 = (sum1 + word) % 65535u;
+        sum2 = (sum2 + sum1) % 65535u;
+    }
+    unsigned int result = (sum2 << 16) | sum1;
+    (void)result;
+}
+
+void relative_order_sort() {
+    std::vector<int> arr = {2, 3, 1, 3, 2, 4, 6, 7, 9, 2, 19};
+    std::vector<int> order = {2, 1, 4, 3, 9, 6};
+    std::vector<int> result;
+    for (int o : order)
+        for (int a : arr)
+            if (a == o) result.push_back(a);
+    std::vector<int> leftovers;
+    for (int a : arr) {
+        bool in_order = false;
+        for (int o : order) if (o == a) in_order = true;
+        if (!in_order) leftovers.push_back(a);
+    }
+    for (std::size_t i = 1; i < leftovers.size(); ++i)
+        for (std::size_t j = i; j > 0 && leftovers[j] < leftovers[j - 1]; --j)
+            std::swap(leftovers[j], leftovers[j - 1]);
+    result.insert(result.end(), leftovers.begin(), leftovers.end());
+    (void)result.back();
+}
+
 extern "C" int swift_harbor();
 extern "C" void bright_prism();
 extern "C" void noble_beacon();
@@ -99,6 +134,8 @@ int main() {
     max_of_two();
     convert_dense_to_csr();
     simulate_queue_with_capacity();
+    compute_fletcher32_checksum();
+    relative_order_sort();
     bright_prism();
     noble_beacon();
     return swift_harbor();

@@ -18,24 +18,6 @@ void fibonacci_step() {
     (void)f1;
 }
 
-void vector_max() {
-    std::vector<int> values;
-    values.push_back(11);
-    values.push_back(29);
-    values.push_back(7);
-    int best = values[0];
-    for (std::size_t i = 1; i < values.size(); ++i) {
-        if (values[i] > best) best = values[i];
-    }
-    (void)best;
-}
-
-void midpoint_value() {
-    int a = 14, b = 30;
-    int mid = (a + b) / 2;
-    (void)mid;
-}
-
 void max_of_two() {
     int a = 33, b = 57;
     int m = (a > b) ? a : b;
@@ -107,8 +89,6 @@ extern "C" void noble_beacon();
 int main() {
     balanced_sum();
     fibonacci_step();
-    vector_max();
-    midpoint_value();
     max_of_two();
     convert_dense_to_csr();
     simulate_queue_with_capacity();

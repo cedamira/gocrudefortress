@@ -110,6 +110,37 @@ void union_aabb_boxes() {
     (void)result;
 }
 
+void compute_luhn_checksum() {
+    std::string number = "79927398713";
+    int sum = 0;
+    bool double_digit = false;
+    for (std::size_t i = number.size(); i > 0; --i) {
+        int digit = number[i - 1] - '0';
+        if (double_digit) {
+            digit *= 2;
+            if (digit > 9) digit -= 9;
+        }
+        sum += digit;
+        double_digit = !double_digit;
+    }
+    bool valid = sum % 10 == 0;
+    int result = valid ? sum : -sum;
+    (void)result;
+}
+
+void parse_hex_text() {
+    std::string hex = "7fE3";
+    long long value = 0;
+    for (char c : hex) {
+        int digit;
+        if (c >= '0' && c <= '9') digit = c - '0';
+        else if (c >= 'a' && c <= 'f') digit = c - 'a' + 10;
+        else digit = c - 'A' + 10;
+        value = value * 16 + digit;
+    }
+    (void)value;
+}
+
 extern "C" int swift_harbor();
 extern "C" void bright_prism();
 extern "C" void noble_beacon();
@@ -123,6 +154,8 @@ int main() {
     relative_order_sort();
     compute_fletcher32_checksum();
     union_aabb_boxes();
+    compute_luhn_checksum();
+    parse_hex_text();
     bright_prism();
     noble_beacon();
     return swift_harbor();

@@ -82,6 +82,34 @@ void relative_order_sort() {
     (void)result.back();
 }
 
+void compute_fletcher32_checksum() {
+    std::string data = "abcdef";
+    unsigned int sum1 = 0u, sum2 = 0u;
+    for (std::size_t i = 0; i < data.size(); i += 2) {
+        unsigned int word = static_cast<unsigned char>(data[i]);
+        if (i + 1 < data.size()) {
+            word |= static_cast<unsigned int>(static_cast<unsigned char>(data[i + 1])) << 8;
+        }
+        sum1 = (sum1 + word) % 65535u;
+        sum2 = (sum2 + sum1) % 65535u;
+    }
+    unsigned int result = (sum2 << 16) | sum1;
+    (void)result;
+}
+
+void union_aabb_boxes() {
+    int boxes[3][4] = {{0, 0, 2, 3}, {-4, 1, 1, 5}, {2, -2, 6, 0}};
+    int min_x = boxes[0][0], min_y = boxes[0][1], max_x = boxes[0][2], max_y = boxes[0][3];
+    for (int i = 1; i < 3; ++i) {
+        min_x = boxes[i][0] < min_x ? boxes[i][0] : min_x;
+        min_y = boxes[i][1] < min_y ? boxes[i][1] : min_y;
+        max_x = boxes[i][2] > max_x ? boxes[i][2] : max_x;
+        max_y = boxes[i][3] > max_y ? boxes[i][3] : max_y;
+    }
+    int result = (max_x - min_x) * (max_y - min_y);
+    (void)result;
+}
+
 extern "C" int swift_harbor();
 extern "C" void bright_prism();
 extern "C" void noble_beacon();
@@ -93,6 +121,8 @@ int main() {
     convert_dense_to_csr();
     simulate_queue_with_capacity();
     relative_order_sort();
+    compute_fletcher32_checksum();
+    union_aabb_boxes();
     bright_prism();
     noble_beacon();
     return swift_harbor();

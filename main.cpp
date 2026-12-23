@@ -154,6 +154,43 @@ void generate_even_perfect_from_mersenne() {
     (void)generated;
 }
 
+void binary_search_exact_match() {
+    const int table[10] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
+    int targets[4] = {23, 4, 91, 50};
+    int found_count = 0;
+    int index_sum = 0;
+    for (int target : targets) {
+        int lo = 0, hi = 9, hit = -1;
+        while (lo <= hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (table[mid] == target) { hit = mid; break; }
+            if (table[mid] < target) lo = mid + 1;
+            else hi = mid - 1;
+        }
+        if (hit >= 0) { ++found_count; index_sum += hit; }
+    }
+    (void)found_count;
+    (void)index_sum;
+}
+
+void bead_sort_gravity() {
+    std::vector<int> beads = {3, 1, 4, 2, 5, 2};
+    int max_level = 0;
+    for (int b : beads) if (b > max_level) max_level = b;
+    std::vector<int> level_count(static_cast<std::size_t>(max_level + 1), 0);
+    for (int b : beads)
+        for (int level = 1; level <= b; ++level) ++level_count[static_cast<std::size_t>(level)];
+    std::vector<int> settled(beads.size(), 0);
+    for (std::size_t level = 1; level < level_count.size(); ++level) {
+        int falling = level_count[level];
+        for (std::size_t row = beads.size() - static_cast<std::size_t>(falling); row < beads.size(); ++row) ++settled[row];
+    }
+    int total_beads = 0;
+    for (int s : settled) total_beads += s;
+    (void)total_beads;
+    (void)settled.front();
+}
+
 extern "C" int swift_harbor();
 extern "C" void bright_prism();
 extern "C" void noble_beacon();
@@ -170,6 +207,8 @@ int main() {
     compute_luhn_checksum();
     parse_hex_text();
     generate_even_perfect_from_mersenne();
+    binary_search_exact_match();
+    bead_sort_gravity();
     bright_prism();
     noble_beacon();
     return swift_harbor();

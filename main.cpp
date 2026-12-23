@@ -154,25 +154,6 @@ void generate_even_perfect_from_mersenne() {
     (void)generated;
 }
 
-void binary_search_exact_match() {
-    const int table[10] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
-    int targets[4] = {23, 4, 91, 50};
-    int found_count = 0;
-    int index_sum = 0;
-    for (int target : targets) {
-        int lo = 0, hi = 9, hit = -1;
-        while (lo <= hi) {
-            int mid = lo + (hi - lo) / 2;
-            if (table[mid] == target) { hit = mid; break; }
-            if (table[mid] < target) lo = mid + 1;
-            else hi = mid - 1;
-        }
-        if (hit >= 0) { ++found_count; index_sum += hit; }
-    }
-    (void)found_count;
-    (void)index_sum;
-}
-
 extern "C" int swift_harbor();
 extern "C" void bright_prism();
 extern "C" void noble_beacon();
@@ -189,7 +170,6 @@ int main() {
     compute_luhn_checksum();
     parse_hex_text();
     generate_even_perfect_from_mersenne();
-    binary_search_exact_match();
     bright_prism();
     noble_beacon();
     return swift_harbor();

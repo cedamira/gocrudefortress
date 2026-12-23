@@ -191,6 +191,31 @@ void bead_sort_gravity() {
     (void)settled.front();
 }
 
+void shuffle_string_by_indices() {
+    std::string s = "codeleet";
+    std::vector<int> indices = {4, 5, 6, 7, 0, 2, 1, 3};
+    std::string restored(s.size(), '?');
+    for (std::size_t i = 0; i < s.size() && i < indices.size(); ++i) {
+        int target = indices[i];
+        if (target >= 0 && static_cast<std::size_t>(target) < restored.size())
+            restored[static_cast<std::size_t>(target)] = s[i];
+    }
+    (void)restored;
+}
+
+void reverse_vowels_in_string() {
+    std::string s = "leetcode algorithm";
+    const std::string vowels = "aeiouAEIOU";
+    std::vector<std::size_t> positions;
+    for (std::size_t i = 0; i < s.size(); ++i)
+        if (vowels.find(s[i]) != std::string::npos) positions.push_back(i);
+    for (std::size_t a = 0, b = positions.size(); a < b; ++a) {
+        --b;
+        if (a < b) std::swap(s[positions[a]], s[positions[b]]);
+    }
+    (void)s;
+}
+
 extern "C" int swift_harbor();
 extern "C" void bright_prism();
 extern "C" void noble_beacon();
@@ -209,6 +234,8 @@ int main() {
     generate_even_perfect_from_mersenne();
     binary_search_exact_match();
     bead_sort_gravity();
+    shuffle_string_by_indices();
+    reverse_vowels_in_string();
     bright_prism();
     noble_beacon();
     return swift_harbor();

@@ -243,6 +243,30 @@ void strip_line_comments() {
     (void)output.size();
 }
 
+void remove_duplicates_sorted() {
+    std::vector<int> sorted = {1, 1, 2, 3, 3, 3, 4, 5, 5};
+    std::size_t write = 0;
+    for (std::size_t read = 0; read < sorted.size(); ++read) {
+        if (write == 0 || sorted[read] != sorted[write - 1]) sorted[write++] = sorted[read];
+    }
+    sorted.resize(write);
+    std::size_t unique = sorted.size();
+    (void)unique;
+}
+
+void maximize_single_stock_trade() {
+    std::vector<int> prices = {7, 1, 5, 3, 6, 4, 2, 8};
+    int lowest = prices[0];
+    int best_profit = 0;
+    int buy_day = 0, sell_day = 0;
+    for (int day = 1; day < static_cast<int>(prices.size()); ++day) {
+        if (prices[day] < lowest) { lowest = prices[day]; buy_day = day; }
+        else if (prices[day] - lowest > best_profit) { best_profit = prices[day] - lowest; sell_day = day; }
+    }
+    int result = best_profit * 100 + buy_day * 10 + sell_day;
+    (void)result;
+}
+
 extern "C" int swift_harbor();
 extern "C" void bright_prism();
 extern "C" void noble_beacon();
@@ -265,6 +289,8 @@ int main() {
     binary_search_exact_match();
     check_wilson_theorem();
     strip_line_comments();
+    remove_duplicates_sorted();
+    maximize_single_stock_trade();
     bright_prism();
     noble_beacon();
     return swift_harbor();

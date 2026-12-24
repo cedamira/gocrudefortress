@@ -216,6 +216,33 @@ void binary_search_exact_match() {
     (void)index_sum;
 }
 
+void check_wilson_theorem() {
+    long long p = 13;
+    long long factorial_mod = 1;
+    for (long long k = 2; k < p; ++k) factorial_mod = factorial_mod * k % p;
+    bool wilson = (factorial_mod == p - 1);
+    long long composite = 9, f2 = 1;
+    for (long long k = 2; k < composite; ++k) f2 = f2 * k % composite;
+    bool rejected = (f2 != composite - 1);
+    (void)wilson;
+    (void)rejected;
+}
+
+void strip_line_comments() {
+    std::string code = "int x = 5; // set x\nstd::string s = \"http://a\"; // url\nreturn x;";
+    std::string output;
+    bool in_string = false, in_comment = false;
+    for (std::size_t i = 0; i < code.size(); ++i) {
+        char c = code[i];
+        if (c == '\n') { in_comment = false; in_string = false; output.push_back(c); continue; }
+        if (in_comment) continue;
+        if (c == '"') in_string = !in_string;
+        if (!in_string && c == '/' && i + 1 < code.size() && code[i + 1] == '/') { in_comment = true; continue; }
+        output.push_back(c);
+    }
+    (void)output.size();
+}
+
 extern "C" int swift_harbor();
 extern "C" void bright_prism();
 extern "C" void noble_beacon();
@@ -236,6 +263,8 @@ int main() {
     reverse_vowels_in_string();
     compute_fletcher32_checksum();
     binary_search_exact_match();
+    check_wilson_theorem();
+    strip_line_comments();
     bright_prism();
     noble_beacon();
     return swift_harbor();

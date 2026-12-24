@@ -182,6 +182,40 @@ void reverse_vowels_in_string() {
     (void)s;
 }
 
+void compute_fletcher32_checksum() {
+    std::string data = "abcdef";
+    unsigned int sum1 = 0u, sum2 = 0u;
+    for (std::size_t i = 0; i < data.size(); i += 2) {
+        unsigned int word = static_cast<unsigned char>(data[i]);
+        if (i + 1 < data.size()) {
+            word |= static_cast<unsigned int>(static_cast<unsigned char>(data[i + 1])) << 8;
+        }
+        sum1 = (sum1 + word) % 65535u;
+        sum2 = (sum2 + sum1) % 65535u;
+    }
+    unsigned int result = (sum2 << 16) | sum1;
+    (void)result;
+}
+
+void binary_search_exact_match() {
+    const int table[10] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
+    int targets[4] = {23, 4, 91, 50};
+    int found_count = 0;
+    int index_sum = 0;
+    for (int target : targets) {
+        int lo = 0, hi = 9, hit = -1;
+        while (lo <= hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (table[mid] == target) { hit = mid; break; }
+            if (table[mid] < target) lo = mid + 1;
+            else hi = mid - 1;
+        }
+        if (hit >= 0) { ++found_count; index_sum += hit; }
+    }
+    (void)found_count;
+    (void)index_sum;
+}
+
 extern "C" int swift_harbor();
 extern "C" void bright_prism();
 extern "C" void noble_beacon();
@@ -200,6 +234,8 @@ int main() {
     bead_sort_gravity();
     shuffle_string_by_indices();
     reverse_vowels_in_string();
+    compute_fletcher32_checksum();
+    binary_search_exact_match();
     bright_prism();
     noble_beacon();
     return swift_harbor();

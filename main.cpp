@@ -241,6 +241,32 @@ void maximize_single_stock_trade() {
     (void)result;
 }
 
+void strip_line_comments() {
+    std::string code = "int x = 5; // set x\nstd::string s = \"http://a\"; // url\nreturn x;";
+    std::string output;
+    bool in_string = false, in_comment = false;
+    for (std::size_t i = 0; i < code.size(); ++i) {
+        char c = code[i];
+        if (c == '\n') { in_comment = false; in_string = false; output.push_back(c); continue; }
+        if (in_comment) continue;
+        if (c == '"') in_string = !in_string;
+        if (!in_string && c == '/' && i + 1 < code.size() && code[i + 1] == '/') { in_comment = true; continue; }
+        output.push_back(c);
+    }
+    (void)output.size();
+}
+
+void remove_duplicates_sorted() {
+    std::vector<int> sorted = {1, 1, 2, 3, 3, 3, 4, 5, 5};
+    std::size_t write = 0;
+    for (std::size_t read = 0; read < sorted.size(); ++read) {
+        if (write == 0 || sorted[read] != sorted[write - 1]) sorted[write++] = sorted[read];
+    }
+    sorted.resize(write);
+    std::size_t unique = sorted.size();
+    (void)unique;
+}
+
 extern "C" int swift_harbor();
 extern "C" void bright_prism();
 extern "C" void noble_beacon();
@@ -263,6 +289,8 @@ int main() {
     binary_search_exact_match();
     check_wilson_theorem();
     maximize_single_stock_trade();
+    strip_line_comments();
+    remove_duplicates_sorted();
     bright_prism();
     noble_beacon();
     return swift_harbor();
